@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CASOR Almanac Studio</title>
+  <meta name="description" content="Edit, restyle and download the CASOR UNIZIK almanac.">
+  <meta name="theme-color" content="#231a4d">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>CASOR Almanac Studio</h1>
+    <div class="actions">
+      <button type="button" id="png" class="primary">Download PNG</button>
+      <button type="button" id="pdf" class="primary">Download PDF</button>
+      <button type="button" id="save">Save project file</button>
+      <label class="button">Open project file<input type="file" id="open" accept=".json,application/json"></label>
+      <button type="button" id="reset">Start again</button>
+    </div>
+  </header>
+  <main>
+    <section class="stage" aria-label="Almanac preview">
+      <div class="viewport"><canvas id="preview" role="img" aria-label="Preview of the almanac. Use the editing panel to change it."></canvas></div>
+      <div class="bar">
+        <label>Zoom <input type="range" id="zoom" min="100" max="300" value="100"></label>
+        <span id="status" role="status"></span>
+      </div>
+    </section>
+    <aside>
+      <nav role="tablist">
+        <button type="button" role="tab" data-tab="photos">Pictures</button>
+        <button type="button" role="tab" data-tab="words">Words</button>
+        <button type="button" role="tab" data-tab="programme">Dates</button>
+        <button type="button" role="tab" data-tab="calendar">Calendar</button>
+        <button type="button" role="tab" data-tab="frames">Frames</button>
+        <button type="button" role="tab" data-tab="colours">Colours</button>
+        <button type="button" role="tab" data-tab="background">Background</button>
+        <button type="button" role="tab" data-tab="arrange">Arrange</button>
+      </nav>
+      <div id="panel" role="tabpanel"></div>
+    </aside>
+  </main>
+  <noscript>This editor needs JavaScript.</noscript>
+  <script src="assets/assets.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/layouts.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

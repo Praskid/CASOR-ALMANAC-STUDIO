@@ -1,0 +1,14 @@
+{
+  "name": "casor-almanac-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser editor for the CASOR UNIZIK almanac",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

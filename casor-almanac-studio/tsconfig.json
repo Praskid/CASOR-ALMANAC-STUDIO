@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "rootDir": "src",
+    "outDir": "js",
+    "strict": true,
+    "types": [],
+    "module": "none",
+    "ignoreDeprecations": "6.0",
+    "removeComments": false
+  },
+  "include": ["src/**/*.ts"]
+}
