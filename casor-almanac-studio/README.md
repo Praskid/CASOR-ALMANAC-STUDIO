@@ -3,11 +3,9 @@
 Edit the CASOR UNIZIK almanac in the browser: pictures, words, dates, calendar, colours, background and arrangement. Download the result as PNG or PDF.
 
 ## Arrangements and frames
-**Arrange** offers 16 layouts and a Custom mode, all on the same paper size. Pictures and calendar stay fixed in layouts 1 to 16; in Custom the two side pictures and six guests can also be moved and resized. In Custom, drag a block to move it and drag its bottom right corner to resize it.
+**Arrange** offers ten layouts and a Custom mode, all on the same paper size. Pictures and calendar stay fixed. In Custom, drag a block to move it and drag its bottom right corner to resize it.
 
 **Frames** offers circle, square, rounded square, tall rectangle or your own imported frame, for everyone or (under **Pictures**) one person.
-
-**Dates** sets table writing size, column alignment, widths and divider lines. **Words** sets writing size per section and shows or hides sections. **Effects** adds shadows and glow. **Add more** replaces logos and adds your own words or pictures.
 
 ## Try it
 Unzip and double-click `index.html`. No installation is needed.

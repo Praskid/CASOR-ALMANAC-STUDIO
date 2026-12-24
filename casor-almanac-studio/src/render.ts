@@ -19,7 +19,6 @@ function preload(state: State): Promise<unknown> {
   state.photos.forEach(p => { if (p.src) list.push(p.src); });
   if (state.frame.image) list.push(state.frame.image);
   ASSETS.full.forEach(f => list.push(f.src));
-  [state.logos.left, state.logos.right, ...state.extras.map(e => e.image)].forEach(src => { if (src) list.push(src); });
   if (state.background.image) list.push(state.background.image);
   return Promise.all(list.map(loadImage));
 }
@@ -155,36 +154,23 @@ function analyseFrame(src: string): Imported {
 }
 
 class Painter {
-  /* Current writing size, where 1 is the printed size. */
-  zoom = 1;
   constructor(public g: CanvasRenderingContext2D, public s: State) {}
-
-  /* Runs a drawing with one section's writing size. */
-  sized(group: TextGroup, draw: () => void): void {
-    const before = this.zoom;
-    this.zoom = this.s.text.all / 100 * this.s.text[group] / 100;
-    draw();
-    this.zoom = before;
-  }
 
   hit(x: number, y: number, w: number, h: number, tab: string, id: string): void {
     const m = this.g.getTransform();
     hits.push({ x: m.a * x + m.e, y: m.d * y + m.f, w: m.a * w, h: m.d * h, tab, id });
   }
 
-  font(size: number, weight: number): void { this.g.font = `${weight} ${size * this.zoom}px ${this.s.font}, Almanac, sans-serif`; }
+  font(size: number, weight: number): void { this.g.font = `${weight} ${size}px Almanac, sans-serif`; }
 
   /* Draws one line and shrinks it when it is too long for its space. */
   text(t: string, x: number, y: number, size: number, weight = 400, color = this.s.colors.text, maxW = 999, align: CanvasTextAlign = 'left'): void {
     this.font(size, weight);
     const width = this.g.measureText(t).width;
     if (width > maxW) this.font(size * maxW / width, weight);
-    const shadow = this.s.effects.textShadow / 100;
-    this.g.save();
-    if (shadow) { this.g.shadowColor = `rgba(0, 0, 0, ${shadow})`; this.g.shadowBlur = 3 * shadow * this.g.getTransform().a; this.g.shadowOffsetY = this.g.getTransform().a * shadow; }
     this.g.fillStyle = color; this.g.textAlign = align;
     this.g.fillText(t, x, y);
-    this.g.restore();
+    this.g.textAlign = 'left';
   }
 
   wrap(t: string, maxW: number): string[] {
@@ -241,27 +227,9 @@ class Painter {
     const slot = ASSETS.slots[i], g = this.g, f = this.s.frame;
     let shape = this.s.photos[i].shape || f.shape;
     if (shape === 'imported' && !f.image) shape = 'circle';
-    const group = i < 5 ? 'top' : i < 23 ? 'rows' : i < 25 ? 'side' : 'guests';
-    const k = f.size / 100 * this.s.photos[i].scale / 100 * this.s.sizes[group] / 100;
+    const k = f.size / 100;
     const full = slot.w * k;
     let hw = full / 2, hh = full / 2;
-    const fx = this.s.effects;
-    if (fx.shadow || fx.glow) {
-      /* A soft shadow or glow drawn behind the frame. */
-      const px = g.getTransform().a;
-      g.save();
-      g.shadowColor = fx.glow ? this.s.colors.title : '#000000';
-      g.shadowBlur = (fx.glow || fx.shadow) / 100 * 18 * px;
-      g.shadowOffsetY = fx.glow ? 0 : fx.shadow / 100 * 5 * px;
-      g.fillStyle = this.s.colors.panel;
-      g.beginPath();
-      if (shape === 'circle' || shape === 'imported') g.arc(cx, cy, full * 0.45, 0, Math.PI * 2);
-      else {
-        const h = full * (shape === 'portrait' ? 0.97 : 0.9), w = shape === 'portrait' ? h * 0.8 : h;
-        g.roundRect(cx - w / 2, cy - h / 2, w, h, shape === 'rounded' ? w * 0.18 : 0.8);
-      }
-      g.fill(); g.restore();
-    }
     g.save();
     if (shape === 'circle') {
       const r = full * RADIUS[slot.kind];
@@ -305,10 +273,8 @@ class Painter {
   plate(i: number, cx: number, y: number, w: number): void {
     const p = this.s.content.people[i];
     this.box(cx - w / 2, y, w, 11.2, this.s.colors.plate, 0.5, 0.85);
-    this.sized('names', () => {
-      this.text(p.name, cx, y + 4.9, 3.6, 700, this.s.colors.text, w - 3, 'center');
-      this.text(p.role, cx, y + 9.3, 3.2, 600, this.s.colors.text, w - 3, 'center');
-    });
+    this.text(p.name, cx, y + 4.9, 3.6, 700, this.s.colors.text, w - 3, 'center');
+    this.text(p.role, cx, y + 9.3, 3.2, 600, this.s.colors.text, w - 3, 'center');
     this.hit(cx - w / 2, y, w, 11.2, 'words', 'person-' + i);
   }
 }

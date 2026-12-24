@@ -44,14 +44,6 @@ function normalise(raw) {
             custom: { ...d.layout.custom, ...(raw.layout || {}).custom },
         },
         frame: { ...d.frame, ...raw.frame },
-        table: { ...d.table, ...raw.table },
-        text: { ...d.text, ...raw.text },
-        sizes: { ...d.sizes, ...raw.sizes },
-        effects: { ...d.effects, ...raw.effects },
-        font: raw.font || d.font,
-        logos: { ...d.logos, ...raw.logos },
-        extras: Array.isArray(raw.extras) ? raw.extras : [],
-        hidden: { ...raw.hidden },
         photos: d.photos.map((p, i) => ({ ...p, ...(raw.photos || [])[i] })),
     };
 }
