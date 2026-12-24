@@ -9,7 +9,24 @@ let saveTimer = 0;
 const $ = (id) => document.getElementById(id);
 const panel = $('panel');
 const preview = $('preview');
-function say(message) { $('status').textContent = message; }
+function animate(node, name) {
+    node.classList.remove(name);
+    void node.offsetWidth;
+    node.classList.add(name);
+}
+function say(message) { $('status').textContent = message; animate($('status'), 'pop'); }
+/* A ripple that spreads from where a button was pressed. */
+document.addEventListener('pointerdown', e => {
+    const target = e.target.closest('button, .button, .upload');
+    if (!target || target.disabled)
+        return;
+    const box = target.getBoundingClientRect(), ink = document.createElement('i');
+    ink.className = 'ripple';
+    ink.style.left = e.clientX - box.left + 'px';
+    ink.style.top = e.clientY - box.top + 'px';
+    target.appendChild(ink);
+    window.setTimeout(() => ink.remove(), 600);
+});
 function refresh() {
     if (!frameRequested) {
         frameRequested = true;
@@ -79,6 +96,25 @@ function group(id, title) {
     el('summary', d, title);
     return d;
 }
+function check(parent, label, value, set) {
+    const wrap = el('label', parent, '', 'check');
+    const input = el('input', wrap);
+    input.type = 'checkbox';
+    input.checked = value;
+    el('span', wrap, label);
+    input.addEventListener('change', () => { set(input.checked); changed(); });
+}
+/* Smaller and larger buttons that change a section's writing by the same amount everywhere. */
+function sizeControl(parent, key, label) {
+    const row = el('div', parent, '', 'sizer');
+    el('span', row, label);
+    const value = el('output', row);
+    const update = () => { value.textContent = state.text[key] + '%'; };
+    const step = (by) => { state.text[key] = Math.min(140, Math.max(60, state.text[key] + by)); update(); changed(); };
+    button(row, 'A−', () => step(-5)).setAttribute('aria-label', `${label}: smaller`);
+    button(row, 'A+', () => step(5)).setAttribute('aria-label', `${label}: larger`);
+    update();
+}
 /* Reads a chosen file and shrinks it so that saving stays fast. */
 async function readPicture(file, max) {
     const url = URL.createObjectURL(file);
@@ -116,12 +152,17 @@ const tabs = {
         filePicker(panel, 'Choose a new picture', 'image/*', async (f) => {
             const index = selected;
             const src = await readPicture(f, 900);
-            state.photos[index] = { ...defaultPhoto(), src, shape: state.photos[index].shape };
+            state.photos[index] = { ...defaultPhoto(), src, shape: state.photos[index].shape, scale: state.photos[index].scale };
             show('photos');
             changed();
         });
         select(panel, 'Frame for this person', ph.shape, [['', 'Same as everyone'], ...SHAPES], v => ph.shape = v);
-        slider(panel, 'Size', ph.zoom, 1, 3, 0.01, v => ph.zoom = v);
+        slider(panel, 'Frame size of this person (%)', ph.scale, 60, 125, 1, v => ph.scale = v);
+        el('h2', panel, 'Frame size by group');
+        [['top', 'Top five'], ['rows', 'Middle rows'], ['side', 'Two side pictures'], ['guests', 'Six guests']]
+            .forEach(([k, l]) => slider(panel, `${l} (%)`, state.sizes[k], 60, 120, 1, v => state.sizes[k] = v));
+        el('h2', panel, 'This picture');
+        slider(panel, 'Zoom inside the frame', ph.zoom, 1, 3, 0.01, v => ph.zoom = v);
         slider(panel, 'Move left or right', ph.x, -150, 150, 1, v => ph.x = v);
         slider(panel, 'Move up or down', ph.y, -150, 150, 1, v => ph.y = v);
         slider(panel, 'Brightness', ph.bright, 60, 150, 1, v => ph.bright = v);
@@ -131,6 +172,20 @@ const tabs = {
         el('p', panel, 'Tip: tap any face on the almanac to select it. A head and shoulders photo on a plain wall blends best.', 'hint');
     },
     words() {
+        sizeControl(panel, 'all', 'All writing');
+        select(panel, 'Lettering style', state.font, [['Almanac', 'Poppins (original)'], ['Georgia', 'Georgia'], ['"Trebuchet MS"', 'Trebuchet'], ['"Times New Roman"', 'Times New Roman']], v => state.font = v);
+        const sizes = group('sizes', 'Writing size by section');
+        [['heading', 'Heading'], ['names', 'Name plates'], ['table', 'Table'], ['calendar', 'Calendar'], ['special', 'Special programmes'], ['contact', 'Days and address'], ['message', 'Pastor’s desk'], ['account', 'Account']]
+            .forEach(([k, l]) => sizeControl(sizes, k, l));
+        const shown = group('shown', 'Show or hide sections');
+        [['heading', 'Heading'], ['calendar', 'Calendar'], ['side', 'Two side pictures'], ['guests', 'Six guests'], ['programme', 'Table'], ['special', 'Special programmes'], ['contact', 'Days and address'], ['message', 'Pastor’s desk'], ['account', 'Account']]
+            .forEach(([k, l]) => check(shown, l, !state.hidden[k], v => state.hidden[k] = !v));
+        const names = group('calendar-words', 'Month names, weekdays and icons');
+        field(names, 'Months, one per line', state.content.months.join('\n'), v => { const list = v.split('\n'); if (list.length === 12)
+            state.content.months = list; }, 'area');
+        field(names, 'Weekdays, separated by commas', state.content.weekdays.join(', '), v => { const list = v.split(',').map(x => x.trim()); if (list.length === 7)
+            state.content.weekdays = list; });
+        state.content.icons.forEach((icon, i) => field(names, `Social icon ${i + 1}`, icon, v => state.content.icons[i] = v));
         const c = state.content;
         const plain = (parent, key, label, type = 'text') => field(parent, label, c[key], v => c[key] = v, type);
         const h = group('header', 'Heading');
@@ -163,7 +218,22 @@ const tabs = {
         });
     },
     programme() {
-        const rows = state.content.rows;
+        const rows = state.content.rows, style = state.table;
+        sizeControl(panel, 'table', 'Writing size in the table');
+        const look = group('align', 'Alignment and column widths');
+        const sides = [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']];
+        button(look, 'All left', () => setAll('left'));
+        button(look, 'All centre', () => setAll('center'));
+        button(look, 'All right', () => setAll('right'));
+        function setAll(a) { style.align = style.align.map(() => a); style.bannerAlign = a; show('programme'); changed(); }
+        state.content.columns.forEach((title, i) => {
+            select(look, `${title}: alignment`, style.align[i], sides, v => style.align[i] = v);
+            slider(look, `${title}: width`, style.widths[i], 20, 90, 0.5, v => style.widths[i] = v);
+        });
+        select(look, 'Full-width titles', style.bannerAlign, sides, v => style.bannerAlign = v);
+        check(look, 'Lines between columns', style.dividers, v => style.dividers = v);
+        field(look, 'Line colour', style.dividerColor, v => style.dividerColor = v, 'color');
+        button(look, 'Reset the table style', () => { state.table = defaultState().table; show('programme'); changed(); });
         const head = group('columns', 'Column headings');
         state.content.columns.forEach((t, i) => field(head, `Column ${i + 1}`, t, v => state.content.columns[i] = v));
         rows.forEach((row, i) => {
@@ -197,7 +267,7 @@ const tabs = {
         Object.entries(PALETTES).forEach(([name, set]) => {
             const b = button(sets, name, () => {
                 state.colors = { ...set.colors };
-                Object.assign(state.background, set.bg);
+                Object.assign(state.background, set.bg, { c4: set.colors.bullet });
                 show('colours');
                 changed();
             });
@@ -210,9 +280,50 @@ const tabs = {
         field(panel, 'Picture frames', state.colors.frame || '#c59a52', v => state.colors.frame = v, 'color');
         button(panel, 'Use the original gold frames', () => { state.colors.frame = ''; show('colours'); changed(); });
     },
+    effects() {
+        const fx = state.effects;
+        slider(panel, 'Shadow under picture frames', fx.shadow, 0, 100, 1, v => fx.shadow = v);
+        slider(panel, 'Glow around picture frames', fx.glow, 0, 100, 1, v => fx.glow = v);
+        slider(panel, 'Shadow behind writing', fx.textShadow, 0, 100, 1, v => fx.textShadow = v);
+        slider(panel, 'Darkened page edges', fx.vignette, 0, 80, 1, v => fx.vignette = v);
+        button(panel, 'Remove all effects', () => { state.effects = defaultState().effects; show('effects'); changed(); });
+    },
+    extras() {
+        el('h2', panel, 'Logos');
+        ['left', 'right'].forEach(side => filePicker(panel, side === 'left' ? 'Replace the university logo' : 'Replace the CASOR logo', 'image/*', async (f) => {
+            state.logos[side] = await readPicture(f, 300);
+            changed();
+        }));
+        button(panel, 'Put back the original logos', () => { state.logos = { left: null, right: null }; changed(); });
+        el('h2', panel, 'Your own words and pictures');
+        const add = (extra) => { state.extras.push(extra); show('extras', 'extra-' + (state.extras.length - 1)); changed(); };
+        button(panel, 'Add words', () => add({ text: 'New words', image: null, x: 240, y: 90, size: 10, color: state.colors.title }));
+        filePicker(panel, 'Add a picture or sticker', 'image/*', async (f) => add({ text: '', image: await readPicture(f, 900), x: 250, y: 300, size: 25, color: '#ffffff' }));
+        state.extras.forEach((e, i) => {
+            const g = group('extra-' + i, e.image ? `Picture ${i + 1}` : e.text.split('\n')[0] || `Words ${i + 1}`);
+            if (!e.image) {
+                field(g, 'Words', e.text, v => e.text = v, 'area');
+                field(g, 'Colour', e.color, v => e.color = v, 'color');
+            }
+            slider(g, 'Size', e.size, 3, 100, 0.5, v => e.size = v);
+            slider(g, 'From the left', e.x, 0, 620, 1, v => e.x = v);
+            slider(g, 'From the top', e.y, 0, 830, 1, v => e.y = v);
+            button(g, 'Remove', () => { state.extras.splice(i, 1); show('extras'); changed(); }, 'danger');
+        });
+    },
     background() {
         const b = state.background;
-        select(panel, 'Background style', b.mode, [['original', 'Original artwork'], ['gradient', 'Gradient'], ['solid', 'One colour'], ['image', 'My own picture']], v => { b.mode = v; show('background'); });
+        select(panel, 'Background style', b.mode, [['original', 'Original artwork'], ['gradient', 'Gradient'], ['solid', 'One colour'], ...PATTERNS, ['image', 'My own picture']], v => { b.mode = v; show('background'); });
+        if (PATTERNS.some(([id]) => id === b.mode)) {
+            if (b.mode === 'radial')
+                field(panel, 'Light colour', b.c1, v => b.c1 = v, 'color');
+            else
+                field(panel, 'Pattern colour', b.c4, v => b.c4 = v, 'color');
+            field(panel, 'Edge colour', b.c2, v => b.c2 = v, 'color');
+            field(panel, 'Centre colour', b.c3, v => b.c3 = v, 'color');
+            if (b.mode !== 'radial')
+                slider(panel, 'Pattern strength', b.strength, 3, 60, 1, v => b.strength = v);
+        }
         if (b.mode === 'solid')
             field(panel, 'Colour', b.c1, v => b.c1 = v, 'color');
         if (b.mode === 'gradient') {
@@ -249,9 +360,9 @@ const tabs = {
     },
     arrange() {
         const l = state.layout;
-        el('p', panel, 'The paper size, every picture and the calendar stay where they are.', 'hint');
+        el('p', panel, 'The paper size stays the same. In arrangements 1 to 16 the pictures and calendar stay where they are.', 'hint');
         const list = el('div', panel, '', 'presets');
-        const choose = (id) => { l.preset = id; show('arrange'); changed(); };
+        const choose = (id) => { l.preset = id; show('arrange'); changed(); animate(preview, 'swap'); };
         Object.entries(PRESETS).forEach(([id, preset]) => {
             button(list, `${id}. ${preset.name}`, () => choose(id)).setAttribute('aria-pressed', String(l.preset === id));
         });
@@ -300,11 +411,14 @@ const tabs = {
 };
 function show(name, open) {
     const keep = tab === name ? panel.scrollTop : 0;
+    const switched = tab !== name;
     const opened = new Set(Array.from(panel.querySelectorAll('details[open]')).map(d => d.id));
     tab = name;
     refresh();
     panel.innerHTML = '';
     tabs[name]();
+    if (switched)
+        animate(panel, 'enter');
     opened.forEach(id => { const d = $(id); if (d)
         d.open = true; });
     panel.scrollTop = keep;
@@ -348,7 +462,7 @@ preview.addEventListener('pointerdown', e => {
         return;
     const [x, y] = paperPoint(e);
     const inside = (r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
-    const id = Object.keys(BLOCKS).reverse().find(k => inside(state.layout.custom[k]));
+    const id = Object.keys(BLOCKS).reverse().find(k => !state.hidden[k] && inside(state.layout.custom[k]));
     if (!id)
         return;
     const r = state.layout.custom[id];

@@ -1,6 +1,9 @@
 "use strict";
 /* Default almanac text, copied from the 2026 PDF. Edit here to change the starting content. */
 const DEFAULT_CONTENT = {
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "icons": ["◎", "f", "♪"],
     "org": "CASOR",
     "orgFull": "Christ Ambassadors Students’ Outreach",
     "motto": "Reconciling our generation to God (2Cor 5 vs 19-20 )",

@@ -20,7 +20,7 @@ const PALETTES: Record<string, { colors: Colors; bg: Partial<Background> }> = {
   'Clean white': { colors: { title: '#1c1c3c', text: '#16162a', panel: '#e6e8ef', band: '#d5d8e3', plate: '#dde0ea', bullet: '#4b2a86', frame: '' }, bg: { mode: 'gradient', c1: '#ffffff', c2: '#f3f4f8', c3: '#ffffff' } },
 };
 
-function defaultPhoto(): Photo { return { src: null, zoom: 1, x: 0, y: 0, bright: 100, contrast: 100, cutout: 0, shape: '' }; }
+function defaultPhoto(): Photo { return { src: null, zoom: 1, x: 0, y: 0, bright: 100, contrast: 100, cutout: 0, shape: '', scale: 100 }; }
 
 function defaultState(): State {
   const p = PALETTES['Original royal'];
@@ -28,9 +28,17 @@ function defaultState(): State {
     version: 1,
     content: JSON.parse(JSON.stringify(DEFAULT_CONTENT)) as Content,
     colors: { ...p.colors },
-    background: { mode: 'original', c1: '#2b1a55', c2: '#0d0b38', c3: '#35196a', angle: 135, image: null, dim: 35 },
+    background: { strength: 20, c4: '#b79cf5', mode: 'original', c1: '#2b1a55', c2: '#0d0b38', c3: '#35196a', angle: 135, image: null, dim: 35 },
     layout: { preset: '1', uniform: false, gap: 4, header: 'standard', custom: originalRects() },
     frame: { shape: 'circle', size: 100, image: null },
+    table: { align: ['center', 'center', 'center', 'center', 'center', 'center'], widths: [28, 43.7, 43.7, 47.9, 51.1, 52.6], dividers: true, dividerColor: '#8f8aa8', bannerAlign: 'center' },
+    text: { all: 100, heading: 100, names: 100, table: 100, calendar: 100, special: 100, contact: 100, message: 100, account: 100 },
+    sizes: { top: 100, rows: 100, side: 100, guests: 100 },
+    effects: { shadow: 0, glow: 0, textShadow: 0, vignette: 0 },
+    font: 'Almanac',
+    logos: { left: null, right: null },
+    extras: [],
+    hidden: {},
     photos: ASSETS.slots.map(defaultPhoto),
   };
 }
