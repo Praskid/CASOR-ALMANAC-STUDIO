@@ -17,6 +17,203 @@ const PALETTES = {
     colors: { title: '#dbeafe', text: '#ffffff', panel: '#0b1f46', band: '#071530', plate: '#173d78', bullet: '#70b8ff', frame: '#91bfff' },
     bg: { mode: 'gradient', c1: '#2456a6', c2: '#071329', c3: '#15376c' }
 },
+'Neon Citrus': {
+        colors: {
+            title: '#173D35', text: '#173D35', panel: '#E8FF5A',
+            band: '#52E89A', plate: '#00AFA8',
+            bullet: '#D6FF45', frame: '#087D78'
+        },
+        bg: { mode: 'gradient', c1: '#E8FF5A', c2: '#52E89A', c3: '#00AFA8' }
+    },
+
+    'Sea Glass': {
+        colors: {
+            title: '#173F43', text: '#173F43', panel: '#E8FFF6',
+            band: '#A4E5D8', plate: '#478F91',
+            bullet: '#D5FFF0', frame: '#376F74'
+        },
+        bg: { mode: 'gradient', c1: '#E8FFF6', c2: '#A4E5D8', c3: '#478F91' }
+    },
+
+    'Watermelon': {
+        colors: {
+            title: '#541A35', text: '#541A35', panel: '#FFD6D9',
+            band: '#FF547C', plate: '#4CAF78',
+            bullet: '#FF8EAA', frame: '#B72D58'
+        },
+        bg: { mode: 'gradient', c1: '#FFD6D9', c2: '#FF547C', c3: '#4CAF78' }
+    },
+
+    'Mango Tango': {
+        colors: {
+            title: '#542A1D', text: '#542A1D', panel: '#FFF0AD',
+            band: '#FFB52E', plate: '#F44863',
+            bullet: '#FFD45C', frame: '#C63C4F'
+        },
+        bg: { mode: 'gradient', c1: '#FFF0AD', c2: '#FFB52E', c3: '#F44863' }
+    },
+
+    'Aurora Night': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#11112F',
+            band: '#29267F', plate: '#37E9C0',
+            bullet: '#56F5CE', frame: '#171A51'
+        },
+        bg: { mode: 'gradient', c1: '#11112F', c2: '#29267F', c3: '#37E9C0' }
+    },
+
+    'Midnight Bloom': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#12102A',
+            band: '#7624B8', plate: '#F15AAB',
+            bullet: '#F8B9E0', frame: '#431477'
+        },
+        bg: { mode: 'gradient', c1: '#12102A', c2: '#7624B8', c3: '#F15AAB' }
+    },
+
+    'Grape Soda': {
+        colors: {
+            title: '#32134B', text: '#32134B', panel: '#F5DEFF',
+            band: '#BD62F6', plate: '#50109A',
+            bullet: '#DCA6FF', frame: '#6525A0'
+        },
+        bg: { mode: 'gradient', c1: '#F5DEFF', c2: '#BD62F6', c3: '#50109A' }
+    },
+
+    'Peacock': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#075B49',
+            band: '#119F9C', plate: '#3846B8',
+            bullet: '#53D8C2', frame: '#133C71'
+        },
+        bg: { mode: 'gradient', c1: '#075B49', c2: '#119F9C', c3: '#3846B8' }
+    },
+
+    'Electric Dream': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#00E4C5',
+            band: '#168CF5', plate: '#B44EE9',
+            bullet: '#FF71D0', frame: '#3156C9'
+        },
+        bg: { mode: 'gradient', c1: '#00E4C5', c2: '#168CF5', c3: '#B44EE9' }
+    },
+
+    'Cherry Cola': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#FFE1D9',
+            band: '#E85A5B', plate: '#750D28',
+            bullet: '#FFB2A4', frame: '#5A1026'
+        },
+        bg: { mode: 'gradient', c1: '#FFE1D9', c2: '#E85A5B', c3: '#750D28' }
+    },
+
+    'Rosé Gold': {
+        colors: {
+            title: '#462E36', text: '#462E36', panel: '#FFF0E5',
+            band: '#DCA39A', plate: '#74515C',
+            bullet: '#F1C5B6', frame: '#946B74'
+        },
+        bg: { mode: 'gradient', c1: '#FFF0E5', c2: '#DCA39A', c3: '#74515C' }
+    },
+
+    'Steel Sky': {
+        colors: {
+            title: '#1D2A3A', text: '#1D2A3A', panel: '#E7EEF5',
+            band: '#8D9DAD', plate: '#27394C',
+            bullet: '#C9D5E0', frame: '#526477'
+        },
+        bg: { mode: 'gradient', c1: '#E7EEF5', c2: '#8D9DAD', c3: '#27394C' }
+    },
+
+    'Tropical Punch': {
+        colors: {
+            title: '#4A173C', text: '#4A173C', panel: '#FFE347',
+            band: '#FF793D', plate: '#CE149D',
+            bullet: '#FFB83D', frame: '#7A167B'
+        },
+        bg: { mode: 'gradient', c1: '#FFE347', c2: '#FF793D', c3: '#CE149D' }
+    },
+
+    'Volcanic': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#1C1113',
+            band: '#9D1519', plate: '#FF5828',
+            bullet: '#FF8B45', frame: '#591318'
+        },
+        bg: { mode: 'gradient', c1: '#1C1113', c2: '#9D1519', c3: '#FF5828' }
+    },
+
+    'Sunset Galaxy': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#FF6B6B',
+            band: '#845EC2', plate: '#2C73D2',
+            bullet: '#FFC1B8', frame: '#4B3B9C'
+        },
+        bg: { mode: 'gradient', c1: '#FF6B6B', c2: '#845EC2', c3: '#2C73D2' }
+    },
+
+    'Lime Ocean': {
+        colors: {
+            title: '#123D3A', text: '#123D3A', panel: '#F9F871',
+            band: '#00C9A7', plate: '#0081CF',
+            bullet: '#9AF5C8', frame: '#075D91'
+        },
+        bg: { mode: 'gradient', c1: '#F9F871', c2: '#00C9A7', c3: '#0081CF' }
+    },
+
+    'Cotton Candy': {
+        colors: {
+            title: '#422F65', text: '#422F65', panel: '#FFC6FF',
+            band: '#B8C0FF', plate: '#9BF6FF',
+            bullet: '#F4DFFF', frame: '#7777CF'
+        },
+        bg: { mode: 'gradient', c1: '#FFC6FF', c2: '#B8C0FF', c3: '#9BF6FF' }
+    },
+
+    'Ember Glow': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#2D1E2F',
+            band: '#A64942', plate: '#F4A261',
+            bullet: '#FFBC7B', frame: '#71343B'
+        },
+        bg: { mode: 'gradient', c1: '#2D1E2F', c2: '#A64942', c3: '#F4A261' }
+    },
+
+    'Forest Mist': {
+        colors: {
+            title: '#173B2B', text: '#173B2B', panel: '#D8F3DC',
+            band: '#52B788', plate: '#1B4332',
+            bullet: '#A8E6B8', frame: '#2D7652'
+        },
+        bg: { mode: 'gradient', c1: '#D8F3DC', c2: '#52B788', c3: '#1B4332' }
+    },
+
+    'Digital Haze': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#E0C3FC',
+            band: '#8EC5FC', plate: '#736CED',
+            bullet: '#D6D1FF', frame: '#514AB3'
+        },
+        bg: { mode: 'gradient', c1: '#E0C3FC', c2: '#8EC5FC', c3: '#736CED' }
+    },
+
+    'Desert Bloom': {
+        colors: {
+            title: '#44352E', text: '#44352E', panel: '#F6BD60',
+            band: '#F28482', plate: '#84A59D',
+            bullet: '#F8D4A0', frame: '#A65E62'
+        },
+        bg: { mode: 'gradient', c1: '#F6BD60', c2: '#F28482', c3: '#84A59D' }
+    },
+
+    'Deep Current': {
+        colors: {
+            title: '#FFFFFF', text: '#FFFFFF', panel: '#03045E',
+            band: '#0077B6', plate: '#90E0EF',
+            bullet: '#48CAE4', frame: '#023E8A'
+        },
+        bg: { mode: 'gradient', c1: '#03045E', c2: '#0077B6', c3: '#90E0EF' }
+    },
 'Lavender Dream': {
     colors: { title: '#f3e8ff', text: '#ffffff', panel: '#29143f', band: '#1c0d2c', plate: '#51306e', bullet: '#d6a8ff', frame: '#c9a7e8' },
     bg: { mode: 'gradient', c1: '#7952a8', c2: '#1c102c', c3: '#4a286b' }
